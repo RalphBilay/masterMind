@@ -12,22 +12,27 @@ public class mastermind {
 		String[] kleur = { "blauw", "groen", "geel", "rood", "paars", "oranje" };
 		// controllen
 		String[] controle = { "zwart", "wit", "niks" };
-		// code
+		// verborgenCode
 		String[] verborgenVakken = { kleur[3], kleur[2], kleur[0], kleur[4] };
 		// controllen
 		boolean[] heeftGelijk = { false, false, false, false };
-
+//		boolean valid = masermindRandomizer.isValid(vakken[teller]);
+		
+		masermindRandomizer randomizer = new masermindRandomizer();
 		for (int loop = 1; (heeftGelijk[0] == false || heeftGelijk[1] == false || heeftGelijk[2] == false
 				|| heeftGelijk[3] == false) && loop <= 10; loop++) {
 
 //			String[] gekozePionen = new String[4];
 			System.out.println("Kies 4 kleuren ronde " + loop);
 			System.out.println("================");
-
-			for (int teller = 0; teller < 4; teller++) {
-				System.out.print("- Pion " + (teller + 1) + " :");
-				vakken[teller] = sc.next();
-			}
+			vakken = randomizer.userInput();
+//			 || valid == true
+//			for (int teller = 0; teller < 4; teller++) {
+//				System.out.print("- Pion " + (teller + 1) + " :");
+//				vakken[teller] = sc.next();
+////				vakken[teller] = masermindRandomizer.user();
+//
+//			}
 
 			System.out.println("================");
 
