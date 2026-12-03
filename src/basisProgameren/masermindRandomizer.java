@@ -21,9 +21,12 @@ public class masermindRandomizer {
 		for (int teller = 0; teller < 4; teller++) {
 			System.out.print("- Pion " + (teller + 1) + " :");
 			vakken[teller] = sc.next();
-			controllerenOfWaardeInVerzamelingZit(sc.next());
+			if(!controllerenOfWaardeInVerzamelingZit(vakken[teller]))
+			{
+				System.out.println("je moet een kleur invullen");
+			 teller--;	
+			}	
 //			vakken[teller] = masermindRandomizer.user();
-
 		}
 		return vakken;
 	}
