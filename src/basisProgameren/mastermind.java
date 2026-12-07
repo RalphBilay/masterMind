@@ -1,11 +1,12 @@
 package basisProgameren;
 
-import java.util.Scanner;
+//import java.util.Scanner;
 
 public class mastermind {
 
 	public static void main(String[] args) {
-		Scanner sc = new Scanner(System.in);
+		masermindRandomizer randomizer = new masermindRandomizer();
+//		Scanner sc = new Scanner(System.in);
 		// vakken
 		String[] vakken = new String[4];
 		// kleuren
@@ -13,12 +14,13 @@ public class mastermind {
 		// controllen
 		String[] controle = { "zwart", "wit", "niks" };
 		// verborgenCode
-		String[] verborgenVakken = { kleur[3], kleur[2], kleur[0], kleur[4] };
+//		String[] verborgenVakken = { kleur[3], kleur[2], kleur[0], kleur[4] };
+		String[] verborgenVakken = randomizer.randomKleur();
 		// controllen
 		boolean[] heeftGelijk = { false, false, false, false };
 //		boolean valid = masermindRandomizer.isValid(vakken[teller]);
 		
-		masermindRandomizer randomizer = new masermindRandomizer();
+		
 		for (int loop = 1; (heeftGelijk[0] == false || heeftGelijk[1] == false || heeftGelijk[2] == false
 				|| heeftGelijk[3] == false) && loop <= 10; loop++) {
 

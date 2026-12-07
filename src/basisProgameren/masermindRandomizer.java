@@ -1,6 +1,7 @@
 package basisProgameren;
 
 import java.util.Scanner;
+import java.util.Random;
 
 public class masermindRandomizer {
 	String[] kleur = { "blauw", "groen", "geel", "rood", "paars", "oranje" };
@@ -31,6 +32,15 @@ public class masermindRandomizer {
 		return vakken;
 	}
 
+	public String[] randomKleur() {
+		Random randomint = new Random();
+		String[] verborgenVakken = new String[4];
+		for (int teller = 0; teller < 4; teller++) {
+		int randomNummer = randomint.nextInt(kleur.length);
+		verborgenVakken[teller] = kleur[randomNummer];
+		}
+		return verborgenVakken;
+	}
 }
 
 //	public boolean isValid(String antwoord){
