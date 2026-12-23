@@ -1,101 +1,86 @@
+
 package basisProgameren;
 
-//import java.util.Scanner;
+import java.util.Scanner;
 
 public class mastermind {
 
-	public static void main(String[] args) {
-		masermindRandomizer randomizer = new masermindRandomizer();
-//		Scanner sc = new Scanner(System.in);
-		// vakken
-		String[] vakken = new String[4];
-		// kleuren
-		String[] kleur = { "blauw", "groen", "geel", "rood", "paars", "oranje" };
-		// controllen
-		String[] controle = { "zwart", "wit", "niks" };
-		// verborgenCode
-//		String[] verborgenVakken = { kleur[3], kleur[2], kleur[0], kleur[4] };
-		String[] verborgenVakken = randomizer.randomKleur();
-		// controllen
-		boolean[] heeftGelijk = { false, false, false, false };
-//		boolean valid = masermindRandomizer.isValid(vakken[teller]);
-		
-		
-		for (int loop = 1; (heeftGelijk[0] == false || heeftGelijk[1] == false || heeftGelijk[2] == false
-				|| heeftGelijk[3] == false) && loop <= 10; loop++) {
+    public static void main(String[] args) {
 
-//			String[] gekozePionen = new String[4];
-			System.out.println("Kies 4 kleuren ronde " + loop);
-			System.out.println("================");
-			vakken = randomizer.userInput();
-//			 || valid == true
-//			for (int teller = 0; teller < 4; teller++) {
-//				System.out.print("- Pion " + (teller + 1) + " :");
-//				vakken[teller] = sc.next();
-////				vakken[teller] = masermindRandomizer.user();
-//
-//			}
+        masermindRandomizer randomizer = new masermindRandomizer();
+        Scanner sc = new Scanner(System.in);
 
-			System.out.println("================");
+        String opnieuw;
 
-			// eerste pion controle
-			if (vakken[0].equalsIgnoreCase(verborgenVakken[0])) {
-				System.out.println(controle[0]);
-				heeftGelijk[0] = true;
-			} else if ((vakken[0].equalsIgnoreCase(verborgenVakken[1]))
-					|| (vakken[0].equalsIgnoreCase(verborgenVakken[2]))
-					|| (vakken[0].equalsIgnoreCase(verborgenVakken[3]))) {
-				System.out.println(controle[1]);
-			} else {
-				System.out.println(controle[2]);
-			}
+        // Do-while: het spel opnieuw kunnen spelen
+        do {
 
-			// eerste pion controle
-			if (vakken[1].equalsIgnoreCase(verborgenVakken[1])) {
-				System.out.println(controle[0]);
-				heeftGelijk[1] = true;
-			} else if ((vakken[1].equalsIgnoreCase(verborgenVakken[0]))
-					|| (vakken[1].equalsIgnoreCase(verborgenVakken[2]))
-					|| (vakken[1].equalsIgnoreCase(verborgenVakken[3]))) {
-				System.out.println(controle[1]);
-			} else {
-				System.out.println(controle[2]);
-			}
+            String[] vakken = new String[4];
 
-			// eerste pion controle
-			if (vakken[2].equalsIgnoreCase(verborgenVakken[2])) {
-				System.out.println(controle[0]);
-				heeftGelijk[2] = true;
-			} else if ((vakken[2].equalsIgnoreCase(verborgenVakken[1]))
-					|| (vakken[2].equalsIgnoreCase(verborgenVakken[0]))
-					|| (vakken[2].equalsIgnoreCase(verborgenVakken[3]))) {
-				System.out.println(controle[1]);
-			} else {
-				System.out.println(controle[2]);
-			}
+            String[] controle = {"zwart", "wit", "niks"};
 
-			// eerste pion controle
-			if (vakken[3].equalsIgnoreCase(verborgenVakken[3])) {
-				System.out.println(controle[0]); 
-				heeftGelijk[3] = true;
-			} else if ((vakken[3].equalsIgnoreCase(verborgenVakken[1]))
-					|| (vakken[3].equalsIgnoreCase(verborgenVakken[0]))
-					|| (vakken[3].equalsIgnoreCase(verborgenVakken[2]))) {
-				System.out.println(controle[1]);
-			} else {
-				System.out.println(controle[2]);
-			}
-			System.out.println("");
+            // Nieuwe geheime code maken bij iedere ronde
+            String[] verborgenVakken = randomizer.randomKleur();
 
-		}
+            boolean[] heeftGelijk = {false, false, false, false};
 
-		if (heeftGelijk[0] == true && heeftGelijk[1] == true && heeftGelijk[2] == true && heeftGelijk[3] == true) {
-			System.out.println("================");
-			System.out.println("Je hebt gewonnen");
-		} else {
-			System.out.println("================");
-			System.out.println("je hebt verloren");
-		}
+            // Maximaal 10 pogingen
+            for (int loop = 1;
+                    (heeftGelijk[0] == false || heeftGelijk[1] == false
+                    || heeftGelijk[2] == false || heeftGelijk[3] == false)
+                    && loop <= 10; loop++) {
 
-	}
+                System.out.print("Kies 4 kleuren ronde " + loop);
+                System.out.println(" (Blauw,Groen,Paars,Oranje,geel,rood)");
+                System.out.println("================");
+
+                vakken = randomizer.userInput(sc);
+
+                // Feedback controleren
+                String[] feedback =
+                        randomizer.controleerAntwoord(vakken, verborgenVakken, controle);
+
+                for (int teller = 0; teller < 4; teller++) {
+
+                    System.out.println("Pion " + (teller + 1)
+                            + ": " + feedback[teller]);
+
+                    heeftGelijk[teller] =
+                            feedback[teller].equals(controle[0]);
+                }
+
+                System.out.println("");
+            }
+
+            // Controleren of speler gewonnen heeft
+            if (heeftGelijk[0] && heeftGelijk[1]
+                    && heeftGelijk[2] && heeftGelijk[3]) {
+
+                System.out.println("================");
+                System.out.println("Je hebt gewonnen!");
+
+            } else {
+
+                System.out.println("================");
+                System.out.println("Je hebt verloren!");
+
+                System.out.print("De geheime code was: ");
+
+                for (String kleur : verborgenVakken) {
+                    System.out.print(kleur + " ");
+                }
+
+                System.out.println();
+            }
+
+            // Nieuwe feature: opnieuw spelen
+            System.out.println("================");
+            System.out.println("Wil je opnieuw spelen? (ja/nee)");
+
+            opnieuw = sc.next();
+
+        } while (opnieuw.equalsIgnoreCase("ja"));
+
+
+    }
 }

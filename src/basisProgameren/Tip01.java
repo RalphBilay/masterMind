@@ -15,13 +15,13 @@ public class Tip01 {
         Person 8: $30
         */
 
-    	Calculator calc = new Calculator();
-    	int[] persoonPrijs = {10,12,9,8,7,15,11,30};
-    	for(int i = 0; i<persoonPrijs.length; i++){
-    	
+//    	Calculator calc = new Calculator();
+//    	int[] persoonPrijs = {10,12,9,8,7,15,11,30};
+//    	for(int i = 0; i<persoonPrijs.length; i++){
 //    	
-    	calc.findTotal(persoonPrijs[i]);
-    	}
+////    	
+//    	calc.findTotal(persoonPrijs[i]);
+//    	}
     	
     	
     	
